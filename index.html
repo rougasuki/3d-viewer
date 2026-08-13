@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D医学可视化系统 - 主控制台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        // 检查URL参数，如果有viewer参数则重定向到patient.html
+        (function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const viewerParam = urlParams.get('viewer');
+            if (viewerParam) {
+                window.location.href = 'patient.html?viewer=' + viewerParam;
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="main-container">
+        <!-- 头部标题 -->
+        <header class="main-header">
+            <h1>🏥 3D医学可视化系统</h1>
+            <p class="subtitle">多用户并发可视化平台 - 主控制台</p>
+        </header>
+
+        <!-- 控制面板 -->
+        <div class="control-panel">
+            <div class="panel-section">
+                <h3>📁 路径配置</h3>
+                <div class="path-selector">
+                    <div id="dataPathDisplay" class="path-display">
+                        <span class="path-icon">📂</span>
+                        <span class="path-text">未选择文件夹</span>
+                    </div>
+                    <button id="selectPathBtn" class="btn btn-primary">
+                        <span class="icon">📂</span> 选择文件夹
+                    </button>
+                    <button id="clearPathBtn" class="btn btn-secondary" style="display: none;">
+                        <span class="icon">❌</span> 清除
+                    </button>
+                </div>
+                <input type="hidden" id="dataPath" value="">
+            </div>
+
+            <div class="panel-section">
+                <h3>⚡ 快速操作</h3>
+                <div class="button-group">
+                    <button id="autoCreateBtn" class="btn btn-success">
+                        <span class="icon">🚀</span> 自动创建所有子页面
+                    </button>
+                    <button id="refreshBtn" class="btn btn-info">
+                        <span class="icon">🔄</span> 刷新列表
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>🗑️ 清理管理</h3>
+                <div class="input-group">
+                    <label for="expireDays">过期天数：</label>
+                    <input type="number" id="expireDays" value="30" min="1" max="365">
+                    <button id="autoClearBtn" class="btn btn-warning">
+                        <span class="icon">🧹</span> 自动清除过期子页面
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 患者列表区域 -->
+        <div class="patients-section">
+            <div class="section-header">
+                <h2>👥 患者子页面管理</h2>
+                <div class="header-actions">
+                    <button id="manualCreateBtn" class="btn btn-primary">
+                        <span class="icon">➕</span> 手动创建子页面
+                    </button>
+                    <button id="deleteAllBtn" class="btn btn-danger">
+                        <span class="icon">🗑️</span> 删除全部
+                    </button>
+                </div>
+            </div>
+            <div id="patientsList" class="patients-grid">
+                <!-- 患者卡片将动态生成 -->
+                <div class="empty-state">
+                    <span class="empty-icon">📋</span>
+                    <p>暂无患者子页面</p>
+                    <p class="hint">请选择数据路径并创建子页面</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计信息 -->
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-value" id="totalPatients">0</span>
+                <span class="stat-label">总患者数</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="activePatients">0</span>
+                <span class="stat-label">活跃子页面</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="expiredPatients">0</span>
+                <span class="stat-label">已过期</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">标题</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div id="modalBody" class="modal-body">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 消息提示 -->
+    <div id="toast" class="toast"></div>
+
+    <!-- 加载覆盖层 -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div id="loadingText" style="margin-top: 16px; font-size: 14px; color: var(--text-color);">加载中...</div>
+    </div>
+
+    <script src="js/lib/qrcode.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+

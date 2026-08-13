@@ -1,0 +1,26 @@
+# 3D医学可视化系统 - Python 依赖
+#
+# 安装:
+#   python -m venv venv
+#   venv\Scripts\activate        (Windows)
+#   pip install -r requirements.txt
+#
+# 注意: vtk 为较大的原生扩展，若 pip install vtk 失败，
+#       可尝试 conda: conda install -c conda-forge vtk
+
+# Web 框架与实时通信
+Flask
+Flask-SocketIO
+
+# 科学计算与 3D 渲染
+numpy
+vtk
+
+# 图像编码
+opencv-python
+
+# 医学影像格式
+nibabel
+
+# DICOM 目录加载（可选，仅当患者数据为 DICOM 系列时需要）
+pydicom

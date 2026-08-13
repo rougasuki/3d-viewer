@@ -1,0 +1,195 @@
+/* 医学可视化系统 - 患者查看器样式 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none; /* 禁止文本被选中 */
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Microsoft Yahei", sans-serif;
+}
+
+/* 器官切换栏样式 - 顶部优先展示 */
+.org-switch {
+    width: 100%;
+    background-color: #e9ecef;
+    padding: 10px 20px;
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap; /* 小屏幕自动换行 */
+}
+
+.org-switch button {
+    background-color: #6c757d;
+    min-width: 70px;
+}
+
+.org-switch button.active {
+    background-color: #007bff; /* 激活态高亮 */
+}
+
+/* 顶部按钮区域 */
+.top-buttons {
+    width: 100%;
+    background-color: #f0f8ff;
+    display: flex;
+    gap: 10px;
+    padding: 15px 20px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    position: relative; /* 为下拉框定位做准备 */
+}
+
+/* 下拉框容器通用样式 */
+.dropdown-container,
+.organ-dropdown-container,
+.pipe-dropdown-container,
+.other-dropdown-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 5px;
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 8px;
+    display: none;
+    flex-wrap: wrap;
+    gap: 4px;
+    z-index: 100;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* 下拉框选项样式 */
+.dropdown-item {
+    padding: 8px 12px;
+    border-radius: 4px;
+    background-color: #f8f9fa;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: #e9ecef;
+}
+
+.dropdown-item.active {
+    background-color: #007bff;
+    color: white;
+}
+
+/* 底部按钮区域 */
+.bottom-buttons {
+    width: 100%;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 15px 20px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+/* 中间区域样式 */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: white;
+    margin: 10px;
+}
+
+/* 可视化容器通用样式 */
+.viewer-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    transition: all 0.3s ease;
+}
+
+/* CT容器隐藏/显示状态 */
+.ct-hidden {
+    display: none !important;
+    flex: 0 !important;
+}
+
+.ct-visible {
+    display: flex !important;
+    flex: 1 !important;
+}
+
+/* 按钮通用样式 */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    min-width: 80px;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+    position: relative;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* 通用类 */
+.hidden {
+    display: none;
+}
+
+.dropdown-show {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.popup-show {
+    display: block;
+}
+
+/* 响应式适配 */
+@media (max-width: 600px) {
+    .org-switch, .top-buttons, .bottom-buttons {
+        gap: 5px;
+        padding: 10px 15px;
+    }
+    button {
+        padding: 8px 15px;
+        font-size: 14px;
+        min-width: 60px;
+    }
+    .org-switch button {
+        min-width: 60px;
+        padding: 8px 10px;
+    }
+    .dropdown-container, .organ-dropdown-container,
+    .pipe-dropdown-container, .other-dropdown-container {
+        gap: 3px;
+        padding: 6px;
+    }
+    .dropdown-item {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医学可视化系统</title>
+    <link rel="stylesheet" href="css/view.css">
+</head>
+<body>
+    <!-- 器官切换栏 -->
+    <div class="org-switch">
+        <button class="active" data-target="liver">肝部</button>
+        <button data-target="kidney">肾部</button>
+        <button data-target="lung">肺部</button>
+        <button data-target="brain">脑部</button>
+    </div>
+
+    <!-- 肝部按钮组 -->
+    <div class="top-buttons liver-group">
+        <button class="category-btn" data-category="liver">肝段</button>
+        <button class="organ-btn" data-organ="liver">器官</button>
+        <button class="pipe-btn" data-pipe="liver">管道</button>
+        <button class="other-btn" data-other="liver">其他</button>
+        <div class="dropdown-container" id="liver-dropdown"></div>
+        <div class="organ-dropdown-container" id="liver-organ-dropdown"></div>
+        <div class="pipe-dropdown-container" id="liver-pipe-dropdown"></div>
+        <div class="other-dropdown-container" id="liver-other-dropdown"></div>
+    </div>
+    <!-- 肾部按钮组 -->
+    <div class="top-buttons kidney-group hidden">
+        <button class="category-btn" data-category="kidney">肾段</button>
+        <button class="organ-btn" data-organ="kidney">器官</button>
+        <button class="pipe-btn" data-pipe="kidney">管道</button>
+        <button class="other-btn" data-other="kidney">其他</button>
+        <div class="dropdown-container" id="kidney-dropdown"></div>
+        <div class="organ-dropdown-container" id="kidney-organ-dropdown"></div>
+        <div class="pipe-dropdown-container" id="kidney-pipe-dropdown"></div>
+        <div class="other-dropdown-container" id="kidney-other-dropdown"></div>
+    </div>
+    <!-- 肺部按钮组 -->
+    <div class="top-buttons lung-group hidden">
+        <button class="category-btn" data-category="lung">肺叶</button>
+        <button class="organ-btn" data-organ="lung">器官</button>
+        <button class="pipe-btn" data-pipe="lung">管道</button>
+        <button class="other-btn" data-other="lung">其他</button>
+        <div class="dropdown-container" id="lung-dropdown"></div>
+        <div class="organ-dropdown-container" id="lung-organ-dropdown"></div>
+        <div class="pipe-dropdown-container" id="lung-pipe-dropdown"></div>
+        <div class="other-dropdown-container" id="lung-other-dropdown"></div>
+    </div>
+    <!-- 脑部按钮组 -->
+    <div class="top-buttons brain-group hidden">
+        <button class="category-btn" data-category="brain">脑叶</button>
+        <button class="organ-btn" data-organ="brain">器官</button>
+        <button class="other-btn" data-other="brain">其他</button>
+        <div class="dropdown-container" id="brain-dropdown"></div>
+        <div class="organ-dropdown-container" id="brain-organ-dropdown"></div>
+        <div class="pipe-dropdown-container" id="brain-pipe-dropdown"></div>
+        <div class="other-dropdown-container" id="brain-other-dropdown"></div>
+    </div>
+
+    <!-- 中间区域：3D 视图 -->
+    <div class="main-content" id="mainContent">
+        <div id="modelContainer" class="viewer-container">
+            <div id="renderFrameContainer" style="width: 100%; height: 100%; position: relative; background: white; overflow: hidden; cursor: grab;">
+                <img id="renderFrame" src="" alt="等待渲染数据..."
+                     style="width: 100%; height: 100%; object-fit: contain; display: none; transition: none; will-change: transform; pointer-events: none;">
+            </div>
+            <!-- 加载进度条 -->
+            <div id="loadingProgressContainer" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; flex-direction: column; align-items: center; justify-content: center; background: rgba(255,255,255,0.95); z-index: 1000;">
+                <div style="text-align: center; padding: 40px;">
+                    <div style="font-size: 24px; color: #333; margin-bottom: 20px; font-weight: 500;">正在加载模型...</div>
+                    <div id="loadingMessage" style="font-size: 16px; color: #666; margin-bottom: 30px;">准备中</div>
+                    <div style="width: 300px; height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden; margin: 0 auto;">
+                        <div id="loadingProgressBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #4CAF50, #8BC34A); border-radius: 4px; transition: width 0.3s ease;"></div>
+                    </div>
+                    <div id="loadingPercent" style="font-size: 14px; color: #999; margin-top: 10px;">0%</div>
+                </div>
+            </div>
+        </div>
+        <!-- CT 容器（默认隐藏） -->
+        <div id="ctContainer" class="viewer-container ct-hidden">
+            <div id="ctSliceWrapper" style="width: calc(100% - 60px); height: 100%; display: flex; align-items: center; justify-content: center; margin-right: 50px;">
+                <img id="ctSlice" src="" alt="CT切片"
+                     style="width: 100%; height: 100%; object-fit: contain; display: none;">
+            </div>
+            <div id="ctScrollbar" class="ct-scrollbar" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: calc(100% - 80px); background: rgba(255,255,255,0.1); border-radius: 12px; display: flex; flex-direction: column; align-items: center; padding: 8px 0;">
+                <div class="scrollbar-track" style="width: 6px; height: 100%; background: rgba(255,255,255,0.2); border-radius: 3px; position: relative;">
+                    <div id="ctScrollbarThumb" class="scrollbar-thumb" style="position: absolute; width: 100%; height: 30px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 3px; cursor: pointer; top: 0; left: 0; transition: top 0.1s ease;"></div>
+                </div>
+            </div>
+            <div id="ctSliceInfo" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.8); font-size: 12px; background: rgba(0,0,0,0.5); padding: 6px 12px; border-radius: 4px; z-index: 100;">
+                <span id="ctSliceNumber">0 / 0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部按钮区域 -->
+    <div class="bottom-buttons">
+        <button id="ct-btn">CT</button>
+    </div>
+
+    <script src="js/lib/socket.io.min.js"></script>
+    <script src="js/viewer.js"></script>
+</body>
+</html>
